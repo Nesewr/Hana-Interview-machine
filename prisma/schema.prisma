@@ -1,0 +1,128 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// 개발 환경: SQLite 사용 (로컬)
+// 프로덕션: PostgreSQL (Vercel)
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String    @id @default(uuid())
+  email    String    @unique
+  password String
+  name     String
+  school   String?   @default("하나고등학교")
+  
+  documents Document[]
+  sessions  InterviewSession[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("users")
+}
+
+model Document {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  type       String   // "생활기록부" | "자기소개서"
+  fileName   String
+  fileUrl    String
+  parsedText String
+  
+  // Phase 2: 고급 분석 결과 (JSON string)
+  analysis   String?
+  
+  uploadedAt DateTime @default(now())
+  
+  @@map("documents")
+  @@index([userId])
+}
+
+model InterviewSession {
+  id         String    @id @default(uuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  startedAt  DateTime  @default(now())
+  endedAt    DateTime?
+  duration   Int       @default(0) // 초 단위
+  
+  // Phase 1: 면접 모드 설정
+  mode       String    @default("normal") // gentle, normal, aggressive
+  style      String    @default("랜덤")   // 1번방, 2번방, 랜덤
+  focus      String    @default("균형")   // 자소서중심, 생기부중심, 균형
+  strategy   String?                     // InterviewStrategy JSON
+  
+  // 질문-답변 대화 로그 (JSON string)
+  transcript String    @default("[]")
+  
+  // Phase 1: 상세 분석 데이터
+  questionDepths  String?  // 각 질문의 깊이 배열 (JSON)
+  attackPatterns  String?  // 사용된 공격 패턴 (JSON)
+  answerQuality   String?  // 답변별 품질 분석 (JSON)
+  structureScores String?  // 답변별 구조 점수 (JSON)
+  
+  // 최종 피드백
+  feedback   String?
+  
+  // 평가 점수 (JSON string)
+  scores     String?
+  
+  // Phase 5: 고급 피드백 (JSON)
+  advancedFeedback String?
+  
+  // Phase 6: 주제 관리 시스템 (하이브리드 방식)
+  mandatoryTopics String?  // 필수 주제 3개 (QuestionSeed[] JSON)
+  optionalTopics  String?  // 선택 주제 풀 (QuestionSeed[] JSON)
+  coveredTopics   String?  // 이미 다룬 주제 (string[] JSON)
+  currentTopicStartTime Int? // 현재 주제 시작 시각 (초)
+  
+  @@map("interview_sessions")
+  @@index([userId])
+  @@index([startedAt])
+}
+
+model Account {
+  id                String  @id @default(uuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
