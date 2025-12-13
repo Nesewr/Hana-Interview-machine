@@ -53,7 +53,8 @@ export async function generateNewQuestion(
   strategy: InterviewStrategy,
   mandatoryTopics?: QuestionSeed[],
   optionalTopics?: QuestionSeed[],
-  coveredTopics?: string[]
+  coveredTopics?: string[],
+  previousQuestions?: string[]
 ): Promise<{
   question: string;
   type: string;
@@ -123,6 +124,10 @@ export async function generateNewQuestion(
     // 📌 우선순위 3: AI가 새로운 주제 생성
     console.log('[새 질문 생성] AI가 새로운 주제 생성');
 
+    const previousQuestionsText = previousQuestions && previousQuestions.length > 0
+      ? `\n\n⚠️ 이미 질문한 내용 (절대 반복 금지):\n${previousQuestions.map((q, i) => `${i + 1}. ${q}`).join('\n')}`
+      : '';
+
     const prompt = `당신은 하나고등학교 입학사정관입니다.
 
 다음 서류를 바탕으로 새로운 주제의 질문을 생성하세요.
@@ -130,7 +135,12 @@ export async function generateNewQuestion(
 서류:
 ${documents.substring(0, 1000)}...
 
-이미 다룬 주제: ${previousTopics.join(', ')}
+이미 다룬 주제: ${previousTopics.join(', ')}${previousQuestionsText}
+
+**중요 규칙:**
+- 위에 나열된 질문과 유사하거나 같은 질문을 절대 하지 마세요
+- 완전히 새로운 각도에서 질문하세요
+- 서류의 다른 부분을 다루세요
 
 새로운 주제를 선택하여 질문하세요. (자소서 또는 생기부에서)
 

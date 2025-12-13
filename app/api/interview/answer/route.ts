@@ -21,6 +21,14 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // 답변 길이 검증 (최대 600자, 약 2분 분량)
+    if (answer.length > 600) {
+      return NextResponse.json(
+        { error: '답변은 최대 600자까지 입력 가능합니다 (약 2분 분량)' },
+        { status: 400 }
+      )
+    }
+
     // 세션 확인
     const interviewSession = await prisma.interviewSession.findUnique({
       where: { id: sessionId, userId: user.id },
@@ -144,6 +152,13 @@ export async function POST(request: NextRequest) {
         .filter((msg: any) => msg.role === 'assistant' && msg.topic)
         .map((msg: any) => msg.topic)
       
+      // 📌 이전 질문들 추출 (중복 방지용)
+      const previousQuestions = transcript
+        .filter((msg: any) => msg.role === 'assistant' && msg.content && msg.depth === 0)
+        .map((msg: any) => msg.content)
+      
+      console.log('[답변 처리] 이전 질문 개수:', previousQuestions.length)
+      
       // 문서 내용 가져오기
       const systemMessage = transcript.find((msg: any) => msg.role === 'system')
       const documentContext = systemMessage?.content || ''
@@ -155,7 +170,8 @@ export async function POST(request: NextRequest) {
         strategy,
         mandatoryTopics,
         optionalTopics,
-        coveredTopics
+        coveredTopics,
+        previousQuestions
       )
       
       nextQuestion = newQ

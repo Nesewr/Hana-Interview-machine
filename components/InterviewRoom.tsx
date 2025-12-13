@@ -514,14 +514,20 @@ export function InterviewRoom({ documentIds, mode = 'normal', style = '랜덤', 
               }}
               className="space-y-4"
             >
-              <Textarea
-                value={currentAnswer}
-                onChange={(e) => setCurrentAnswer(e.target.value)}
-                placeholder="답변을 입력하세요... (Enter로 줄바꿈, 전송 버튼으로 제출)"
-                rows={4}
-                disabled={isSubmitting || remainingTime === 0}
-                className="resize-none bg-slate-700/50 border-slate-600 text-white placeholder:text-slate-500 focus:border-blue-500"
-              />
+              <div className="relative">
+                <Textarea
+                  value={currentAnswer}
+                  onChange={(e) => setCurrentAnswer(e.target.value)}
+                  placeholder="답변을 입력하세요... (최대 600자, 약 2분 분량)"
+                  rows={4}
+                  maxLength={600}
+                  disabled={isSubmitting || remainingTime === 0}
+                  className="resize-none bg-slate-700/50 border-slate-600 text-white placeholder:text-slate-500 focus:border-blue-500"
+                />
+                <div className="absolute bottom-2 right-2 text-xs text-slate-400">
+                  {currentAnswer.length}/600자
+                </div>
+              </div>
               
               {/* 실시간 코칭 */}
               <AnswerCoach answer={currentAnswer} enabled={coachEnabled} />
