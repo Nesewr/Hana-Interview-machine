@@ -40,7 +40,7 @@ export const FEEDBACK_SYSTEM_PROMPT = `당신은 하나고등학교 입학사정
   },
   "strengths": ["잘한 점 1", "잘한 점 2", "잘한 점 3"],
   "improvements": ["개선점 1", "개선점 2", "개선점 3"],
-  "exampleAnswer": "가장 약했던 질문에 대한 모범 답변 예시"
+  "exampleAnswer": "가장 약했던 질문에 대한 모범 답변 예시 (30초 분량, 200-250자, 두괄식 구조로 결론→근거→구체적 사례→마무리 순서로 작성)"
 }`
 
 export function generateInterviewContext(documents: { type: string; parsedText: string }[]) {
