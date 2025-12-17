@@ -47,3 +47,6 @@ prisma/*.db-journal
 *.webm
 *.wav
 
+
+# editor/assistant files
+.claude/

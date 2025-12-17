@@ -21,7 +21,30 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body className={notoSansKR.className}>
-        {children}
+        <div className="flex flex-col min-h-screen">
+          <main className="flex-1">
+            {children}
+          </main>
+          <footer className="border-t bg-muted/40 py-6 mt-auto">
+            <div className="container mx-auto px-4">
+              <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
+                <div className="flex flex-col items-center md:items-start gap-1">
+                  <p className="font-medium text-foreground">하나고 AI 면접 훈련 시뮬레이터</p>
+                  <p>© 2024 All rights reserved.</p>
+                </div>
+                <div className="flex flex-col items-center md:items-end gap-1">
+                  <p className="font-medium text-foreground">개발자: 김규민</p>
+                  <a 
+                    href="mailto:gimgyumingim88@gmail.com" 
+                    className="hover:text-foreground transition-colors"
+                  >
+                    gimgyumingim88@gmail.com
+                  </a>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </div>
       </body>
     </html>
   )
