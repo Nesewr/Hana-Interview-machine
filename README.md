@@ -3,6 +3,7 @@
 생활기록부와 자기소개서를 기반으로 실제 하나고 면접처럼 압박, 심층, 꼬리질문을 진행하는 AI 면접 훈련 서비스입니다.
 유튜브 "정고은입니다"의 https://www.youtube.com/watch?v=Z-Sb6-y4EwY 의 내용을 기반으로 만들었습니다. 
 매해 면접은 달라지기 때문에 사용할때 가장 최근 면접 기출내용을 기반으로 면접이 진행되게 수정하시면 좋을 것 같습니다. ^^7
+<img width="2310" height="3966" alt="image" src="https://github.com/user-attachments/assets/f1a3755e-2ae1-479e-b315-ea39f4066c35" />
 
 ## 🎯 주요 기능
 
